@@ -1,7 +1,7 @@
 # spirv-oxide
 
 **One Rust kernel source, compiled to SPIR-V via a Pliron MLIR-style IR.**
-Sibling to [cuda-oxide](https://github.com/NVlabs/cuda-oxide). Both
+Sibling to [cuda-oxide](https://github.com/NVIDIA/cuda-rust/tree/main/cuda-oxide). Both
 projects pin the same Pliron rev so a single kernel definition can
 eventually lower to both PTX (cuda-oxide) and SPIR-V (spirv-oxide) from a
 shared dialect.

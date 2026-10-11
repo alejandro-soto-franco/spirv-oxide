@@ -2,7 +2,7 @@
 
 spirv-oxide is an independent project with its own roadmap. The only
 formal coupling to
-[cuda-oxide](https://github.com/NVlabs/cuda-oxide) (NVIDIA Labs) is that
+[cuda-oxide](https://github.com/NVIDIA/cuda-rust/tree/main/cuda-oxide) (NVIDIA Labs) is that
 both projects depend on the same revision of
 [Pliron](https://github.com/vaivaswatha/pliron). Sharing the rev lets a
 SPIR-V dialect here use the same IR primitives that NVIDIA's PTX dialect
@@ -22,7 +22,7 @@ local checkouts of the two projects:
 ```bash
 # Pick a commit from a local cuda-oxide clone into spirv-oxide:
 cd ~/spirv-oxide
-git remote add cuda-oxide ~/cuda-oxide   # local filesystem remote
+git remote add cuda-oxide ~/cuda-rust   # local filesystem remote
 git fetch cuda-oxide
 git cherry-pick <sha>
 ```
