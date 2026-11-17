@@ -1,6 +1,6 @@
 # spirv-oxide
 
-**One Rust kernel source, compiled to SPIR-V via a Pliron MLIR-style IR.**
+**One Rust kernel source compiled to SPIR-V through a Pliron MLIR-style IR.**
 Sibling to [cuda-oxide](https://github.com/NVIDIA/cuda-rust/tree/main/cuda-oxide). Both
 projects pin the same Pliron rev so a single kernel definition can
 eventually lower to both PTX (cuda-oxide) and SPIR-V (spirv-oxide) from a
@@ -14,7 +14,7 @@ Rust and target all of them.
 
 Pre-alpha. Workspace scaffold only. No functioning codegen yet.
 
-## The bet
+## Premise
 
 The Rust GPU ecosystem today fragments along three axes:
 
@@ -84,8 +84,8 @@ move between the two via cherry-pick during development. See
 
 **rust-gpu.** Likely to borrow from its SPIR-V emission layer where the
 work overlaps. rust-gpu uses a direct rustc backend with no MLIR-style
-middle; the novel piece in spirv-oxide is the Pliron-middle, so the
-codegen layer itself is the boring part.
+middle; the novel piece in spirv-oxide is the Pliron-middle.
+The codegen layer itself is the boring part.
 
 **gpufft.** [gpufft](https://github.com/alejandro-soto-franco/gpufft)
 ships a typed Rust GPU FFT trait over VkFFT (Vulkan) and cuFFT (CUDA).
@@ -98,5 +98,5 @@ entirely. v2.0 horizon, far from a near-term goal.
 Apache-2.0. See `LICENSE-APACHE`.
 
 This project is an independent sibling to cuda-oxide. It shares the
-Pliron dependency and architectural pattern. It carries no code from
+Pliron dependency and architectural pattern. It has no code from
 the NVIDIA-specific portions of cuda-oxide.
