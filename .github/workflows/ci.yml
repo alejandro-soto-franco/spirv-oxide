@@ -1,29 +1,21 @@
-name: CI
-
-on:
-  push:
-    branches: [main]
-    paths-ignore: ['**.md', 'docs/**']
-  pull_request:
-    branches: [main]
-    paths-ignore: ['**.md', 'docs/**']
-
-concurrency:
-  group: '${{ github.workflow }}-${{ github.ref }}'
-  cancel-in-progress: true
-
-env:
-  CARGO_TERM_COLOR: always
-
+name: Bootstrap qualification
+on: [push, pull_request]
 jobs:
-  test:
+  cpu-vulkan:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
-      - uses: Swatinem/rust-cache@v2
-      - run: cargo fmt --all -- --check
-      - run: cargo clippy --workspace --all-targets -- -D warnings
-      - run: cargo test --workspace
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
+      - run: sudo apt-get update && sudo apt-get install -y spirv-tools mesa-vulkan-drivers
+      - run: |
+          mkdir qualification-final
+          export VK_DRIVER_FILES="$(find /usr/share/vulkan/icd.d -name 'lvp_icd*.json' | head -1)"
+          test -f "$VK_DRIVER_FILES"
+          cargo run --release --locked -p spirv-host --example validate -- qualification-final
+          for f in qualification-final/*.spv; do spirv-val --target-env vulkan1.1 "$f"; done
+          python3 certification/check_module.py qualification-final

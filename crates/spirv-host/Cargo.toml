@@ -1,6 +1,6 @@
 [package]
 name = "spirv-host"
-description = "Host-side runtime for spirv-oxide: ash Vulkan device + module loading + kernel launch. Mirrors cuda-oxide's cuda-host for the SPIR-V / Vulkan compute target."
+description = "Synchronous Vulkan runtime for validated bootstrap kernels."
 version.workspace = true
 edition.workspace = true
 authors.workspace = true
@@ -11,3 +11,6 @@ repository.workspace = true
 workspace = true
 
 [dependencies]
+dialect-spirv.workspace = true
+spirv-device.workspace = true
+ash.workspace = true

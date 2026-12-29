@@ -1,6 +1,6 @@
 [package]
 name = "spirv-device"
-description = "Device-side abstractions for spirv-oxide GPU kernels: kernel markers, thread indexing, shared memory, atomics, barriers. Mirrors cuda-oxide's cuda-device for the SPIR-V / Vulkan compute target."
+description = "Checked one-dimensional launch geometry for SPIR-V bootstrap kernels."
 version.workspace = true
 edition.workspace = true
 authors.workspace = true

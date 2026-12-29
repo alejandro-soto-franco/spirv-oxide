@@ -7,3 +7,5 @@ Cargo.lock.bak
 .idea/
 .vscode/
 *.log
+/qualification-spv/
+/qualification-final/
