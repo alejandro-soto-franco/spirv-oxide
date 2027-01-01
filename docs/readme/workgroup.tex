@@ -1,0 +1,40 @@
+% Build with pdflatex, then run pdftocairo -png -singlefile -scale-to 1500 on the PDF.
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\usepackage{amsmath,amssymb}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ResearchBlue}{HTML}{2F5D9E}
+\definecolor{ResearchOrange}{HTML}{B25421}
+\definecolor{ResearchGrid}{HTML}{DEE4EB}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt,line cap=round,line join=round,
+  every node/.style={text=black,inner sep=1pt},
+  title/.style={font=\bfseries\large},
+  arrow/.style={-{Stealth[length=5pt,width=4pt]},line width=1pt},
+  dark/.style={draw=ResearchBlue,line width=1.25pt},
+  warm/.style={draw=ResearchOrange,line width=1.25pt}]
+\path[use as bounding box] (0,0) rectangle (270,175);
+
+\node[title] at (135,163) {Two products in a 64-lane workgroup};
+\begin{scope}[shift={(10,28)}]
+  \foreach \i in {0,...,7}{
+    \foreach \j in {0,...,7}{
+      \draw[ResearchGrid,fill=ResearchGrid!26] ({14*\i},{14*\j}) rectangle ++(11,11);
+    }
+  }
+  \filldraw[dark,fill=ResearchBlue!15] (0,98) rectangle ++(11,11);
+  \filldraw[warm,fill=ResearchOrange!15] (14,98) rectangle ++(11,11);
+  \node at (5.5,103.5) {$0$};
+  \node at (19.5,103.5) {$1$};
+\end{scope}
+\node at (64,13) {62 padding lanes};
+\node at (199,134) {$C_i=A_i B_i\bmod 2^{32}$};
+\draw[dark] (144,108)--(159,108);
+\node[right] at (165,108) {Lane 0};
+\node at (201,88) {$2\times 5=10$};
+\draw[warm,dashed] (144,58)--(159,58);
+\node[right] at (165,58) {Lane 1};
+\node at (201,38) {$3\times 7=21$};
+\end{tikzpicture}
+\end{document}

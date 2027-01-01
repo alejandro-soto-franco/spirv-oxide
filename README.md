@@ -1,9 +1,14 @@
 # spirv-oxide
 
-**A bootstrap typed compute IR and SPIR-V 1.3 emitter, with a checked synchronous Vulkan host.**
-The long-term goal is a Rust/MIR → Pliron → SPIR-V pipeline, complementary to
-[cuda-oxide](https://github.com/NVIDIA/cuda-rust/tree/main/cuda-oxide).
-That front end and the Pliron dialect bridge are not implemented yet.
+![Rust · SPIR-V](https://img.shields.io/badge/Rust-SPIR--V-26675f?style=flat-square)
+
+The alpha validates a short program of unsigned integer operations, emits SPIR-V 1.3 and runs it on Vulkan. The first example multiplies two arrays. The Rust MIR front end and Pliron bridge remain planned. See also [cuda-oxide](https://github.com/NVIDIA/cuda-rust/tree/main/cuda-oxide) for NVIDIA GPUs.
+
+[Architecture](#architecture) · [Workspace](#workspace) · [License](#license)
+
+<img src="docs/readme/workgroup.png" width="610" alt="Two input pairs give products 10 and 21. The 64 positions of the workgroup comprise two input lanes and 62 padding positions.">
+
+The Vulkan example multiplies two pairs of unsigned integers in a single workgroup. Each row here represents eight consecutive lanes. [Figure source](docs/readme/workgroup.tex)
 
 ## Status: 0.1.0-alpha.1
 
@@ -11,7 +16,7 @@ The first executable domain is a bounded straight-line SSA program over
 unsigned 32-bit words (modulo 2³²), with inputs A and B, literals, addition,
 subtraction and multiplication. Programs are validated before emission.
 The Vulkan host only accepts these validated programs, pads storage to whole
-64-lane workgroups, checks device limits, synchronizes shader writes before
+64-lane workgroups, checks device limits, synchronises shader writes before
 host reads, and owns all transient resources. Arbitrary raw shaders, kernel
 attributes, floating point, control flow, atomics, shared memory, PTX lowering
 and Rust/MIR compilation are outside this release.
@@ -85,12 +90,10 @@ This diagram describes the planned architecture. cuda-oxide implements its upper
 
 ## Workspace
 
-| Crate | Purpose |
-|---|---|
-| `crates/spirv-device` | Checked launch geometry; planned device-side kernel, shared-memory and barrier interfaces. |
-| `crates/spirv-host` | Synchronous ash Vulkan host for the validated bootstrap kernel family. |
-| `crates/dialect-spirv` | Bootstrap typed SSA + SPIR-V emitter; planned Pliron bridge. |
-| `crates/rustc-codegen-spirv` | (planned) Forked rustc backend that lowers Pliron IR to SPIR-V via the SPIR-V dialect. Built separately because it needs `rustc-dev` and a custom toolchain. |
+- `crates/spirv-device` · Checked launch geometry; planned device-side kernel, shared-memory and barrier interfaces.
+- `crates/spirv-host` · Synchronous ash Vulkan host for the validated bootstrap kernel family.
+- `crates/dialect-spirv` · Bootstrap typed SSA + SPIR-V emitter; planned Pliron bridge.
+- `crates/rustc-codegen-spirv` · (planned) Forked rustc backend that lowers Pliron IR to SPIR-V via the SPIR-V dialect. Built separately because it needs `rustc-dev` and a custom toolchain.
 
 ## Relationship to existing projects
 
